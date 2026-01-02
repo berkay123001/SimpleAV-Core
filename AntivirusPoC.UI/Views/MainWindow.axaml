@@ -1,0 +1,84 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AntivirusPoC.UI.ViewModels"
+        xmlns:converters="using:AntivirusPoC.UI.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+        x:Class="AntivirusPoC.UI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Antivirus Proof of Concept"
+        Background="#1E1E1E">
+
+    <Window.Resources>
+        <converters:BoolToBrushConverter x:Key="InfectedBrushConverter" TrueBrush="Red" FalseBrush="Green"/>
+    </Window.Resources>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" Margin="20">
+        
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Antivirus PoC" FontSize="28" FontWeight="Bold" Foreground="#61AFEF" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <!-- Controls -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <Button Content="Scan File" 
+                    Command="{Binding ScanFile}" 
+                    CommandParameter="{Binding $parent[Window].StorageProvider}"
+                    Padding="15,10" Background="#98C379" Foreground="#1E1E1E" FontWeight="Bold"/>
+            <Button Content="Scan Folder" 
+                    Command="{Binding ScanFolder}" 
+                    CommandParameter="{Binding $parent[Window].StorageProvider}"
+                    Padding="15,10" Background="#E5C07B" Foreground="#1E1E1E" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Status -->
+        <StackPanel Grid.Row="2" Margin="0,20">
+            <TextBlock Text="{Binding ScanPath}" FontStyle="Italic" Foreground="Gray" HorizontalAlignment="Center"/>
+            <TextBlock Text="{Binding StatusMessage}" 
+                       FontSize="18" 
+                       FontWeight="SemiBold" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,10"
+                       Foreground="#DCDCDC"/>
+            
+            <ProgressBar IsIndeterminate="{Binding IsScanning}" 
+                         Value="{Binding Progress}" 
+                         Maximum="100" 
+                         Height="20"
+                         Margin="0,10"
+                         IsVisible="{Binding IsScanning}"/>
+        </StackPanel>
+
+        <!-- Results List -->
+        <Border Grid.Row="3" BorderBrush="#3E3E42" BorderThickness="1" CornerRadius="5" Background="#252526">
+            <ListBox ItemsSource="{Binding ScanResults}" Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="{Binding FilePath}" FontWeight="Bold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Message}" FontSize="12" Foreground="Gray"/>
+                            </StackPanel>
+                            
+                            <Border Grid.Column="1" 
+                                    Background="{Binding IsInfected, Converter={StaticResource InfectedBrushConverter}}" 
+                                    CornerRadius="3" 
+                                    Padding="5,2" 
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="{Binding IsInfected}" FontWeight="Bold" Foreground="White"/>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+        
+        <!-- Footer -->
+        <TextBlock Grid.Row="4" Text="Proof of Concept - Educational Use Only" HorizontalAlignment="Center" Margin="0,10,0,0" Foreground="Gray" FontSize="10"/>
+
+    </Grid>
+</Window>

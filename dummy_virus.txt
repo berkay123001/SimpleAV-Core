@@ -1,0 +1,2 @@
+This is a harmless test file.
+It contains the signature: DUMMY-VIRUS-SIGNATURE-882190

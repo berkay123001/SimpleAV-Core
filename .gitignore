@@ -1,0 +1,53 @@
+# .NET Build outputs
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userprefs
+.vs/
+.vscode/
+*.swp
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+
+# Visual Studio cache/options
+.idea/
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+project.lock.json
+artifacts/
+
+# Mac & Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Test files (keep EICAR and dummy_virus for testing)
+clean_test.txt
+test_scanner.sh
+
+# Logs & Temp
+*.log
+*.tmp
+*~
