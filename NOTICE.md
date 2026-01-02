@@ -19,6 +19,12 @@
 
 That's the point! The EICAR file is specifically designed to trigger antivirus alerts **without being actual malware**. It's a safe way to test if antivirus software is working correctly.
 
+### What are the test files?
+
+- **`eicar.com.txt`** - Industry-standard EICAR test pattern
+- **`dummy_virus.txt`** - Custom harmless test signature
+- **`TestFileGenerator/`** - Tool to create these safe test files
+
 ### Official Statement
 
 From EICAR.org:

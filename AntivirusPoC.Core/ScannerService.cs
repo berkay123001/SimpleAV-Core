@@ -66,7 +66,7 @@ public class ScannerService
         {
             "bin", "obj", ".git", ".vs", "node_modules",
             "AntivirusPoC.Core", "AntivirusPoC.UI", "AntivirusPoC.Tests",
-            "VirusGenerator", "TestScanner"
+            "TestFileGenerator", "TestScanner"
         };
     }
 

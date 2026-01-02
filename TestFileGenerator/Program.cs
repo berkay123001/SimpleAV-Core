@@ -1,4 +1,4 @@
-namespace VirusGenerator;
+namespace TestFileGenerator;
 
 class Program
 {

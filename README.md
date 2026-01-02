@@ -81,10 +81,12 @@ dotnet test
 
 The repository includes harmless test files for validation:
 
-- **`eicar.com.txt`** - Standard [EICAR test file](https://www.eicar.org/download-anti-malware-testfile/) (detected by all antiviruses)
+- **`eicar.com.txt`** - Standard [EICAR test file](https://www.eicar.org/download-anti-malware-testfile/) (universally recognized safe test pattern)
 - **`dummy_virus.txt`** - Custom test signature for demonstration
 
 ⚠️ **These are NOT real malware** - Safe test patterns used globally for AV testing.
+
+> **Note:** Actual signature strings are not displayed in this documentation to prevent false positives from web-based antivirus scanners. See source code for implementation details.
 
 ## 🏗️ Project Structure
 
@@ -98,7 +100,7 @@ AntivirusPoC/
 │   └── ViewModels/             # MVVM view models
 ├── AntivirusPoC.Tests/         # Unit tests
 ├── TestScanner/                # CLI testing tool
-├── VirusGenerator/             # Test file generator
+├── TestFileGenerator/          # Test file generator
 ├── eicar.com.txt               # EICAR test file
 └── dummy_virus.txt             # Custom test file
 ```
@@ -107,8 +109,9 @@ AntivirusPoC/
 
 ### 1. Signature-Based Detection
 ```csharp
-// Searches for known malware patterns
-"X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+// Searches for known malware patterns in file content
+// Example: EICAR test signature (string omitted for safety)
+"X5O!P%@AP[...TRUNCATED...]$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
 ```
 
 ### 2. Hash-Based Detection
